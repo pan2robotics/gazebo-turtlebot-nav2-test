@@ -1,0 +1,14 @@
+[project]
+name = "gazebo_turtlebot_nav2_test"
+version = "0.1.0"
+description = "Gazebo + TurtleBot3 + Nav2 automated test framework"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["unit"]
+addopts = ["-v", "--tb=short", "--strict-markers"]
+markers = [
+    "gazebo: 需要运行中的 Gazebo 仿真",
+    "nav2: 需要运行中的 Nav2 导航栈（依赖 Gazebo）",
+    "slam: 需要运行中的 SLAM 工具箱（依赖 Gazebo）",
+]
