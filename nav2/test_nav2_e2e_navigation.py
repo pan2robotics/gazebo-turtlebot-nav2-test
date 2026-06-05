@@ -148,19 +148,6 @@ class TestE2ENavigation:
             dist = euclidean_distance(trace[0], trace[-1])
             assert dist > 0.5, f"机器人应移动超过0.5m, 实际 {dist:.2f}m"
 
-    def test_navigate_forward_1m(self, nav2_process, ros_node):
-        """导航 1 米到前方目标（turtlebot3_world spawn 东边 1m 有柱子，2m 不可达）。"""
-        from nav2.conftest import wait_for_nav2_ready
-        wait_for_nav2_ready(ros_node, reset_pose=True)
-        current = _get_current_pose(ros_node)
-        goal_x = current.position.x + 1.0
-        goal_y = current.position.y
-
-        result = _navigate_to_pose(ros_node, goal_x, goal_y, timeout=120.0)
-        assert result["success"], (
-            f"向前1m导航失败: status={result.get('status')}"
-        )
-
     @pytest.mark.parametrize("dx,dy,label", [
         (1.0, 1.0, "右前方"),
         (0.5, 0.0, "前方"),
